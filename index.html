@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js https://www.gstatic.com/antigravity/libs/tailwindcss/3.4.17/tailwindcss.min.js; frame-src 'none'; object-src 'none'"><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><style data-host-theme="">:root { --background: #070708; --foreground: #FFFFFF; --primary: #2F71E3; --primary-foreground: #FFFFFF; --secondary: rgb(255 255 255 / 0.075); --secondary-foreground: #BCBDC6; --muted: rgb(255 255 255 / 0.042); --muted-foreground: #87888F; --placeholder: #636470; --sidebar: #111114; --sidebar-secondary: rgb(255 255 255 / 0.09); --sidebar-muted: rgb(255 255 255 / 0.048); --content: #070708; --card: #131317; --card-border: rgb(255 255 255 / 0.08); --border: rgb(255 255 255 / 0.06); --code-foreground: color-mix(in oklab, #BCBDC6 65%, #2F71E3); --link: #6a9fcb; --success: #7aae66; --warning: #f3c949; --error: #de5555; --chart-1: #60a5fa; --chart-2: #fbbf24; --chart-3: #34d399; --chart-4: #c084fc; --chart-5: #fb7185; --chart-6: #38bdf8; --accent: #2F71E3; --font-family: "Google Sans Flex", "Google Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --editor-font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; --font-size: 14px; --theme-type: dark; } html, body { margin: 0; padding: 0; overflow: hidden; color-scheme: dark; background-color: transparent; color: var(--foreground, inherit); font-family: var(--font-family, sans-serif); } html { font-size: 16px; } body { font-size: var(--font-size, 14px); } body.font-sans, body .font-sans { font-family: var(--font-family, sans-serif); } body :is(code, pre, kbd, samp), body .font-mono { font-family: var(--editor-font-family, ui-monospace, monospace); } body, body :where(.font-sans) { --font-weight-light: 250; --font-weight-normal: 350; --font-weight-medium: 450; --font-weight-semibold: 550; --font-weight-bold: 650; --font-weight-black: 850; --agy-gsf-rond: 0; --agy-gsf-slnt: 0; --agy-gsf-wdth: 92; --agy-gsf-bold-wght: 490; --agy-gsf-wght: initial; --agy-gsf-fvs: initial; --agy-gsf-italic: normal; font-weight: 350; font-variation-settings: "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth); } body { font-variant-ligatures: no-contextual; } body :is(h1, h2) { --agy-gsf-rond: 20; --agy-gsf-wdth: 100; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(h3, h4, h5, h6) { --agy-gsf-rond: 20; --agy-gsf-wdth: 94; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(b, strong), body :is(b, strong) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans) { font-weight: max(600, var(--agy-gsf-bold-wght)); } body :is(b, strong) { --agy-gsf-wght: , "wght" var(--agy-gsf-bold-wght); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :is(i, em, .italic):not(.codicon, .google-symbols), body :is(i, em, .italic):not(.codicon, .google-symbols) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans, .codicon, .google-symbols) { --agy-gsf-slnt: -10; font-style: var(--agy-gsf-italic, normal); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :where(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):where(:not(.font-sans)) { font-weight: 400; } body :is(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):not(.font-sans) { --font-weight-light: 300; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; --font-weight-black: 900; --agy-gsf-bold-wght: 600; --agy-gsf-fvs: normal; --agy-gsf-italic: italic; font-variation-settings: normal; }</style><script>(function(){var h=document.head;if(!h||h.querySelector('link[data-host-fonts]'))return;var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-host-fonts','');l.href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap";h.appendChild(l);})();</script><link rel="stylesheet" data-host-fonts="" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap"><style>html, body { overflow: auto; }</style><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script></head><body>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="帝王位調音">
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;👑&lt;/text&gt;&lt;/svg&gt;">
+  <title>帝王位 5.1 劇院簡單調音</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-border: #1e293b;
+      --sub: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 14px 60px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    /* Apply 180-degree rotation on inner shell instead of <body> to prevent iOS Safari scroll glitches */
+    #appShell {
+      transition: transform 0.25s ease;
+      transform-origin: center center;
+    }
+    #appShell.flipped {
+      transform: rotate(180deg);
+    }
+
+    /* Ultra-Clean Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .top-bar h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .stream-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .s-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #172033;
+      border: 1px solid #283548;
+      color: #e2e8f0;
+    }
+    .flip-btn {
+      background: #1e293b;
+      color: var(--accent);
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Quick 3-Step Mini Bar */
+    .quick-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .q-step {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+    .q-step span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-hero {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.3);
+    }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; font-size: 0.92rem; padding: 12px; }
+    .btn-secondary { background: #1e293b; color: var(--text); border: 1px solid #334155; font-size: 0.86rem; padding: 11px; }
+    .btn-good { background: #16a34a; color: #fff; font-size: 0.9rem; padding: 11px; }
+    .btn-danger { background: #7f1d1d; color: #fecaca; border: 1px solid #b91c1c; font-size: 0.86rem; padding: 11px; }
+    .btn-yt { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-size: 0.88rem; padding: 11px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .scan-controls {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Hero Score Box */
+    .score-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+      background: var(--sub);
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .score-num {
+      font-size: 3.3rem;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    .score-delta {
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      display: none;
+    }
+    .score-verdict {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--muted);
+    }
+    .live-db-pill {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: #172033;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      margin-top: 10px;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      transition: width 0.15s linear;
+    }
+    .lazy-advice-list {
+      margin-top: 14px;
+      display: none;
+    }
+
+    /* Expandable Details (Clean & Hidden until clicked) */
+    details.exp {
+      background: var(--sub);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    details.exp-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details summary {
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    .sum-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .arrow {
+      display: inline-block;
+      transition: transform 0.2s;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    details[open] > summary .arrow { transform: rotate(180deg); }
+    .exp-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--card-border);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .exp-body ul { padding-left: 18px; margin-top: 6px; }
+    .exp-body li { margin-bottom: 5px; }
+
+    /* Visual Diagrams & Step Chips inside Expandable Details */
+    .diag-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #263449;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .diag-box svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #263449;
+      border-radius: 10px;
+      padding: 9px 8px;
+    }
+    .flow-chip {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .flow-chip.good { border-color: var(--good); color: #86efac; background: rgba(34,197,94,0.12); }
+    .flow-chip.bad { border-color: var(--bad); color: #fca5a5; background: rgba(239,68,68,0.12); text-decoration: line-through; }
+    .flow-chip.warn { border-color: var(--warn); color: #fde047; background: rgba(245,158,11,0.12); }
+    .flow-arr { color: var(--accent); font-weight: 900; font-size: 0.85rem; }
+
+    /* Advanced Per-Speaker Drawer Elements */
+    .meter-box { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
+    .db-readout { font-size: 2.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .bar-track { width: 100%; height: 11px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--card-border); position: relative; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #22c55e, #f59e0b, #ef4444); transition: width 0.08s linear; }
+    .ref-marker { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; display: none; }
+    .advice-box { text-align: center; padding: 10px; border-radius: 10px; background: var(--bg); border: 2px solid var(--card-border); margin-top: 10px; }
+    .advice-box.box-good { background: rgba(34, 197, 94, 0.16); border-color: var(--good); }
+    .advice-box.box-loud { background: rgba(239, 68, 68, 0.14); border-color: var(--bad); }
+    .advice-box.box-quiet { background: rgba(245, 158, 11, 0.14); border-color: var(--warn); }
+    .advice-main { font-size: 1.05rem; font-weight: 800; }
+    .advice-main.good { color: var(--good); }
+    .advice-main.loud { color: #fca5a5; }
+    .advice-main.quiet { color: #fcd34d; }
+    .advice-main.info { color: var(--accent); }
+    .room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .ch-btn { background: var(--bg); border: 2px solid var(--card-border); border-radius: 10px; padding: 9px 4px; color: var(--text); text-align: center; cursor: pointer; }
+    .ch-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .ch-btn.done { border-color: var(--good); background: rgba(34, 197, 94, 0.08); }
+    .ch-name { font-size: 0.84rem; font-weight: 800; }
+    .ch-val { font-size: 0.74rem; margin-top: 2px; font-weight: 800; color: var(--accent); }
+    .sofa-center { grid-column: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px dashed #334155; border-radius: 10px; font-size: 0.75rem; color: var(--muted); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .select-input { background: #1e293b; color: var(--text); border: 1px solid #334155; border-radius: 10px; padding: 9px; font-size: 0.84rem; width: 100%; }
+  </style>
+
+
+<div id="appShell">
+
+  <!-- Clean Header -->
+  <div class="top-bar">
+    <h1>👑 帝王位劇院簡單調音</h1>
+    <button id="flipBtn" class="flip-btn">🔄 倒拿翻轉</button>
+  </div>
+  <p class="subtitle">不用測試光碟、不用複雜設定 — 坐在沙發邊看劇就能把喇叭調到最好聽</p>
+
+  <div class="stream-tags">
+    <span class="s-tag" style="border-color:#dc2626; color:#fca5a5;">🎬 Netflix</span>
+    <span class="s-tag" style="border-color:#38bdf8; color:#bae6fd;">🏰 Disney+</span>
+    <span class="s-tag" style="border-color:#a855f7; color:#e9d5ff;">🎭 HBO / Max</span>
+    <span class="s-tag" style="border-color:#22c55e; color:#86efac;">✅ 滿 80 分即過關</span>
+  </div>
+
+  <!-- Quick 3-Step Visual Summary -->
+  <div class="quick-steps">
+    <div class="q-step">1. 播動作片<span>快轉到槍戰＋講話</span></div>
+    <div class="q-step">2. 倒拿手機<span>充電孔朝天花板</span></div>
+    <div class="q-step">3. 聽完給分<span>照建議按遙控器</span></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ONE SINGLE SIMPLE MAIN CARD: PLAY STREAMING MOVIE & TUNE  -->
+  <!-- ========================================================= -->
+  <div class="card">
+    <button id="lazyStartBtn" class="btn btn-hero">
+      🍿 開始聽影片 1 分鐘（自動幫你診斷）
+    </button>
+
+    <!-- Shown only while scanning so user is never trapped for 60s -->
+    <div id="scanControls" class="scan-controls">
+      <button id="earlyFinishBtn" class="btn btn-good" disabled="">⚡ 片段結束，提前算分</button>
+      <button id="cancelScanBtn" class="btn btn-danger">✖️ 取消重來</button>
+    </div>
+
+    <div id="lazyProgressWrap" class="progress-wrap">
+      <div id="lazyProgressBar" class="progress-bar"></div>
+    </div>
+
+    <!-- Clean Big Score -->
+    <div id="lazyHero" class="score-hero">
+      <div id="lazyScoreNum" class="score-num">--</div>
+      <div id="lazyScoreDelta" class="score-delta"></div>
+      <div id="lazyVerdict" class="score-verdict">
+        打開 Netflix / Disney+ / HBO 挑一段「有爆破音效＋有人講話」的片段，手機拿在耳朵高度按上方開始！
+      </div>
+      <div id="liveDbPill" class="live-db-pill">即時收音：--.- dB</div>
+    </div>
+
+    <!-- Simple Actionable Checklist (Only shows after listen; details hidden until clicked) -->
+    <div id="lazyAdviceList" class="lazy-advice-list">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-size:0.9rem; font-weight:800;">🎛️ 拿起遙控器照這樣調（調完可再測看分數）：</span>
+        <span style="font-size:0.73rem; color:var(--muted);">點開看圖解 ▾</span>
+      </div>
+
+      <!-- 1. Center / Voice -->
+      <details class="exp">
+        <summary>
+          <span><strong>🗣️ 人聲講話</strong>：<span id="lazyVocalRes">--</span></span>
+          <span class="sum-right">圖解 <span class="arrow">▾</span></span>
+        </summary>
+        <div class="exp-body" id="lazyVocalDetail"></div>
+      </details>
+
+      <!-- 2. Highs / Rear Surrounds -->
+      <details class="exp">
+        <summary>
+          <span><strong>🎧 環繞與高音刺耳度</strong>：<span id="lazySurrRes">--</span></span>
+          <span class="sum-right">圖解 <span class="arrow">▾</span></span>
+        </summary>
+        <div class="exp-body" id="lazySurrDetail"></div>
+      </details>
+
+      <!-- 3. Subwoofer Bass -->
+      <details class="exp">
+        <summary>
+          <span><strong>💥 重低音震撼</strong>：<span id="lazyBassRes">--</span></span>
+          <span class="sum-right">圖解 <span class="arrow">▾</span></span>
+        </summary>
+        <div class="exp-body" id="lazyBassDetail"></div>
+      </details>
+
+      <!-- 4. Night Mode / Dynamic Balance -->
+      <details class="exp">
+        <summary>
+          <span><strong>⚡ 爆炸與講話落差</strong>：<span id="lazyDynRes">--</span></span>
+          <span class="sum-right">圖解 <span class="arrow">▾</span></span>
+        </summary>
+        <div class="exp-body" id="lazyDynDetail"></div>
+      </details>
+
+      <!-- 5. Detailed Metrics (Hidden unless curious) -->
+      <details class="exp">
+        <summary>
+          <span>📊 查看本次收音數據明細</span>
+          <span class="sum-right">數據 <span class="arrow">▾</span></span>
+        </summary>
+        <div class="exp-body" id="lazyMathDetail"></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- QUIET COLLAPSED DRAWERS BELOW (ZERO CLUTTER BY DEFAULT)   -->
+  <!-- ========================================================= -->
+
+  <!-- Drawer 1: Complete Beginner Usage Guide & Streaming 5.1 Check -->
+  <details class="exp-card">
+    <summary>
+      <span>📖 完整使用教學（手機拿法 / 後喇叭沒聲怎麼辦）</span>
+      <span class="sum-right">點開圖解 <span class="arrow">▾</span></span>
+    </summary>
+    <div class="exp-body">
+      <div class="diag-box">
+        <svg viewBox="0 0 360 116" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="8" width="160" height="100" rx="10" fill="#172033" stroke="#ef4444" stroke-width="1.5"></rect>
+          <text x="90" y="26" fill="#fca5a5" font-size="11.5" font-weight="bold" text-anchor="middle">❌ 手握底部擋住麥克風</text>
+          <rect x="75" y="38" width="30" height="48" rx="5" fill="#0b0f19" stroke="#94a3b8" stroke-width="1.5"></rect>
+          <rect x="72" y="74" width="36" height="15" rx="4" fill="#ef4444" opacity="0.75"></rect>
+          <text x="90" y="102" fill="#94a3b8" font-size="10.5" text-anchor="middle">收音被手擋住會不準</text>
+
+          <rect x="190" y="8" width="160" height="100" rx="10" fill="#172033" stroke="#22c55e" stroke-width="1.5"></rect>
+          <text x="270" y="26" fill="#86efac" font-size="11.5" font-weight="bold" text-anchor="middle">⭕ 倒拿充電孔朝天花板</text>
+          <rect x="255" y="44" width="30" height="48" rx="5" fill="#0b0f19" stroke="#38bdf8" stroke-width="1.5"></rect>
+          <circle cx="270" cy="44" r="4" fill="#22c55e"></circle>
+          <path d="M270 31 L270 39 M266 35 L270 31 L274 35" stroke="#22c55e" stroke-width="2" fill="none"></path>
+          <text x="225" y="70" fill="#cbd5e1" font-size="11.5" text-anchor="middle">👂耳高</text>
+          <text x="270" y="102" fill="#86efac" font-size="10.5" text-anchor="middle">點右上「倒拿翻轉」正看螢幕</text>
+        </svg>
+      </div>
+
+      <div class="flow-row">
+        <span class="flow-chip">⚙️ 電視聲音設定</span>
+        <span class="flow-arr">➔</span>
+        <span class="flow-chip bad">❌ PCM</span>
+        <span class="flow-arr">➔</span>
+        <span class="flow-chip good">⭕ 改選「自動 / 直通 (Pass-through)」</span>
+      </div>
+
+      <ul>
+        <li><strong>最佳測試流程</strong>：先關掉會嗡嗡響的電風扇/冷氣 ➔ 找一段<strong>有講話＋動作配樂</strong>的影片（例如《捍衛戰士》、《復仇者聯盟》片段）➔ 收音時盡量不要說話或拍手 ➔ 照建議調完遙控器，<strong>倒轉回同一片段再測一次</strong>，分數破 80 分就大功告成！</li>
+        <li><strong>沒那麼久可以提前結算</strong>：如果動作片段只有 20~30 秒，收音滿 <strong>15 秒</strong>後就能隨時按「⚡ 提前算分」，不用硬等 1 分鐘！</li>
+        <li><strong>為什麼看串流後面喇叭沒聲音？</strong>：請照上圖把電視數位音訊從 <code>PCM</code> 改成<strong>「自動 / 直通」</strong>，並確認影片內音軌選的是 <code>5.1 / Dolby</code>。</li>
+        <li><strong>沙發後喇叭太近秘訣</strong>：除了調小後環繞，把後左、後右喇叭<strong>稍微轉向後牆（不要正對耳朵直吹）</strong>，包圍感會立體非常多！</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- Drawer 2: Optional Advanced Single-Speaker & Distance Fine-Tuning -->
+  <details class="exp-card" id="advDrawer">
+    <summary>
+      <span>🎯 選用進階：分別測左右/前後每顆喇叭（追 95+ 高分）</span>
+      <span class="sum-right">點開進階 <span class="arrow">▾</span></span>
+    </summary>
+    <div class="exp-body">
+      <p style="margin-bottom:10px; color:var(--muted);">
+        💡 <strong>邏輯說明</strong>：單支手機聽一般電影能抓出「人聲、低音、高頻刺耳」比例；但如果要精準知道<strong>「左前跟右前誰大聲、後環繞比中置大幾 dB」</strong>，必須讓喇叭「一顆一顆輪流響」才能單獨測量：
+      </p>
+
+      <!-- Step A: Free TV 5.1 Test Sound without Test Disc -->
+      <details class="exp" style="margin-bottom:10px;">
+        <summary>
+          <span>1️⃣ 讓電視一顆一顆喇叭輪流響（免測試光碟）</span>
+          <span class="sum-right">開啟音源 <span class="arrow">▾</span></span>
+        </summary>
+        <div class="exp-body">
+          <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:8px;">
+            <button id="copyNetflixBtn" class="btn btn-secondary">
+              📋 有 Netflix 最推：複製「Test Patterns」去電視搜尋
+            </button>
+            <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=5.1+speaker+test+pink+noise+dolby" target="_blank" rel="noopener noreferrer">
+              ▶️ 或開 YouTube「5.1 輪播測試片」（用投影鍵連電視）↗️
+            </a>
+          </div>
+          <p style="font-size:0.75rem; color:var(--muted); margin-bottom:6px;">也可下載原生 5.1 沙沙聲 (.wav) 放隨身碟或用免費 VLC 隔空傳電視：</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <button id="dlAll51Btn" class="btn btn-secondary" style="font-size:0.78rem; padding:8px;">⬇️ 下載 36秒全輪播.wav</button>
+            <div style="display:flex; gap:4px;">
+              <select id="singleChSelect" class="select-input" style="padding:6px; font-size:0.76rem;">
+                <option value="4">後左 SL</option>
+                <option value="5">後右 SR</option>
+                <option value="2">中置 C</option>
+                <option value="0">左前 FL</option>
+                <option value="1">右前 FR</option>
+              </select>
+              <button id="dlSingle51Btn" class="btn btn-secondary" style="font-size:0.76rem; padding:6px 8px; width:auto; white-space:nowrap;">⬇️ 單軌</button>
+            </div>
+          </div>
+          <div id="genStatus" style="font-size:0.76rem; color:var(--good); margin-top:6px; display:none;"></div>
+        </div>
+      </details>
+
+      <!-- Step B: Per-Speaker Red/Yellow/Green Meter -->
+      <div style="background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:12px;">
+        <button id="micBtn" class="btn btn-primary">🎙️ 開啟逐顆喇叭即時分貝計</button>
+
+        <div class="meter-box">
+          <div class="db-readout"><span id="dbValue">--.-</span> <span style="font-size:0.8rem; color:var(--muted);">dB</span></div>
+          <div class="bar-track">
+            <div id="barFill" class="bar-fill"></div>
+            <div id="refMarker" class="ref-marker"></div>
+          </div>
+          <div style="width:100%; display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted);">
+            <span id="noiseHint">安靜</span>
+            <span id="refLabel">尚未鎖定基準</span>
+            <span>大聲</span>
+          </div>
+        </div>
+
+        <div id="adviceBox" class="advice-box">
+          <div class="advice-main info" id="adviceMain">先選下方發聲的喇叭按「鎖定基準」，再切其他喇叭調到綠燈</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+          <button id="setRefBtn" class="btn btn-secondary" disabled="">📌 鎖定目前為基準</button>
+          <button id="resetBtn" class="btn btn-secondary">🔄 重設基準</button>
+        </div>
+
+        <div class="room-grid">
+          <div class="ch-btn" data-ch="FL"><div class="ch-name">左前 FL</div><div class="ch-val" id="val-FL">待測</div></div>
+          <div class="ch-btn active" data-ch="C"><div class="ch-name">中置 C</div><div class="ch-val" id="val-C">可當基準</div></div>
+          <div class="ch-btn" data-ch="FR"><div class="ch-name">右前 FR</div><div class="ch-val" id="val-FR">待測</div></div>
+          <div class="ch-btn" data-ch="LFE"><div class="ch-name">重低音 .1</div><div class="ch-val" id="val-LFE">用上方1分測</div></div>
+          <div class="sofa-center"><div>🛋️ 帝王位</div></div>
+          <div style="display:flex; align-items:center; justify-content:center; font-size:0.72rem; color:var(--good); font-weight:700; text-align:center;">亮綠燈<br>✅ 正確即停</div>
+          <div class="ch-btn" data-ch="SL"><div class="ch-name">後左 SL</div><div class="ch-val" id="val-SL">待測</div></div>
+          <div></div>
+          <div class="ch-btn" data-ch="SR"><div class="ch-name">後右 SR</div><div class="ch-val" id="val-SR">待測</div></div>
+        </div>
+      </div>
+
+      <!-- Step C: Distance / Delay ms -->
+      <details class="exp">
+        <summary>
+          <span>📏 音響有「距離 / 延遲 ms」選單？點此換算</span>
+          <span class="sum-right"><span id="sumDelayTxt">+5.5 ms</span> <span class="arrow">▾</span></span>
+        </summary>
+        <div class="exp-body">
+          <div style="margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between;"><span>📺 前喇叭到沙發：</span><strong id="frontDistVal" style="color:var(--accent);">2.5 公尺</strong></div>
+            <input id="frontDistSlider" type="range" min="1.0" max="6.0" step="0.1" value="2.5">
+          </div>
+          <div style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between;"><span>🛋️ 後喇叭到耳朵：</span><strong id="rearDistVal" style="color:var(--warn);">0.6 公尺</strong></div>
+            <input id="rearDistSlider" type="range" min="0.2" max="4.0" step="0.1" value="0.6">
+          </div>
+          <div>👉 填距離：前 <strong id="outDistF" style="color:var(--accent);">2.5m</strong> ／ 後 <strong id="outDistR" style="color:var(--accent);">0.6m</strong>；填延遲：後環繞設 <strong id="outDelayMs" style="color:var(--good);">+5.5 ms</strong></div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- Drawer 3: PC-to-Phone 30s Transfer & Scientific Honesty Note -->
+  <details class="exp-card">
+    <summary>
+      <span>📲 傳到手機用（免下載複製法）&amp; 評分原理</span>
+      <span class="sum-right">點開說明 <span class="arrow">▾</span></span>
+    </summary>
+    <div class="exp-body">
+      <div class="flow-row">
+        <span class="flow-chip">1. 按下方複製程式碼</span>
+        <span class="flow-arr">➔</span>
+        <span class="flow-chip warn">2. 貼到 GitHub 存成 index.html</span>
+        <span class="flow-arr">➔</span>
+        <span class="flow-chip good">3. 手機開 https:// 網址即用！</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:8px;">
+        <button id="copySelfHtmlBtn" class="btn btn-hero" style="font-size:0.86rem; padding:11px;">📋 一鍵複製完整程式碼（手機 / 電腦免下載！）</button>
+      </div>
+      <div id="copyStatusMsg" style="display:none; font-size:0.78rem; font-weight:700; padding:8px 10px; border-radius:8px; background:rgba(34,197,94,0.12); border:1px solid var(--good); color:#86efac; margin-bottom:8px;"></div>
+      <textarea id="selfCodeBox" readonly="" style="display:none; width:100%; height:90px; background:#0b0f19; color:#94a3b8; border:1px solid #334155; border-radius:8px; padding:8px; font-size:0.72rem; font-family:monospace; margin-bottom:8px;"></textarea>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <button id="dlSelfHtmlBtn" class="btn btn-secondary" style="font-size:0.78rem; padding:8px;">💾 電腦版下載 index.html</button>
+        <a class="btn btn-secondary" href="https://github.com/new" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; padding:8px;">🌐 開 GitHub 建頁 ↗️</a>
+      </div>
+      <ul>
+        <li><strong>為什麼手機不能直接開下載檔？</strong>：iPhone 與 Android 規定必須用 <strong>Safari / Chrome 開啟 <code>https://</code> 網址</strong>才准許開麥克風（直接 LINE 傳檔或本機開檔都會被系統封鎖）。</li>
+        <li><strong>科學原理（等倍頻程能量分析）</strong>：強制關閉手機自動增益與降噪，針對手機麥克風可穩定收音的頻段（<code>80~200Hz</code> 低音轟鳴、<code>200~360Hz</code> 混濁、<code>400~2500Hz</code> 人聲對白、<code>2800~8000Hz</code> 高頻突波）計算<strong>每倍頻程真實功率（Octave-normalized Power）</strong>，避免手機低於 80Hz 與高於 9kHz 的硬體衰減造成誤判。</li>
+        <li><strong>誠實聲明</strong>：我只是個追求高 CP 值的木耳平民玩家，高手就別來酸啦！若真的很行，非常歡迎提出具體改進建議！</li>
+      </ul>
+    </div>
+  </details>
+
+</div>
+
+  <script>
+    // Capture clean initial DOM template at boot so exported index.html is NEVER polluted by runtime state
+    const INITIAL_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    // 180° Screen Flip on #appShell (avoids mobile Safari body-transform scroll bug)
+    document.getElementById('flipBtn').addEventListener('click', (e) => {
+      const shell = document.getElementById('appShell');
+      const flipped = shell.classList.toggle('flipped');
+      e.currentTarget.textContent = flipped ? '🔄 恢復正向' : '🔄 倒拿翻轉';
+      const maxScroll = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      window.scrollTo({ top: flipped ? maxScroll : 0, behavior: 'smooth' });
+    });
+
+    // 1-Click Copy Pristine HTML Code (works even when preview iframe blocks file downloads)
+    document.getElementById('copySelfHtmlBtn').addEventListener('click', async () => {
+      const box = document.getElementById('selfCodeBox');
+      const msg = document.getElementById('copyStatusMsg');
+      box.value = INITIAL_HTML_SNAPSHOT;
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(INITIAL_HTML_SNAPSHOT);
+          copied = true;
+        } catch (_) {}
+      }
+      if (!copied) {
+        box.style.display = 'block';
+        box.focus();
+        box.select();
+        box.setSelectionRange(0, box.value.length);
+        try { copied = document.execCommand('copy'); } catch (_) {}
+      }
+      msg.style.display = 'block';
+      if (copied) {
+        msg.style.borderColor = 'var(--good)';
+        msg.style.background = 'rgba(34,197,94,0.12)';
+        msg.style.color = '#86efac';
+        msg.textContent = '✅ 已複製完整程式碼！現在打開 github.com/new ➔ 建完點「creating a new file」➔ 檔名填 index.html ➔ 貼上存檔即可！';
+      } else {
+        box.style.display = 'block';
+        msg.style.borderColor = 'var(--warn)';
+        msg.style.background = 'rgba(245,158,11,0.14)';
+        msg.style.color = '#fde047';
+        msg.textContent = '⚠️ 預覽視窗擋住自動複製：請直接長按下方文字框 ➔ 全選 ➔ 複製即可！';
+      }
+    });
+
+    // 1-Click Self-Export as pristine index.html for PC -> Phone hosting
+    document.getElementById('dlSelfHtmlBtn').addEventListener('click', () => {
+      const blob = new Blob([INITIAL_HTML_SNAPSHOT], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'index.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    });
+
+    // Copy Netflix Test Patterns
+    document.getElementById('copyNetflixBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (navigator.clipboard) navigator.clipboard.writeText('Test Patterns').catch(() => {});
+      btn.textContent = '✅ 已複製「Test Patterns」！請去電視 Netflix 搜尋';
+      setTimeout(() => { btn.textContent = '📋 有 Netflix 最推：複製「Test Patterns」去電視搜尋'; }, 3000);
+    });
+
+    // Distance -> Delay (ms) Calculator
+    const frontSlider = document.getElementById('frontDistSlider');
+    const rearSlider = document.getElementById('rearDistSlider');
+    function updateDelayCalc() {
+      const fDist = parseFloat(frontSlider.value);
+      const rDist = parseFloat(rearSlider.value);
+      document.getElementById('frontDistVal').textContent = fDist.toFixed(1) + ' 公尺';
+      document.getElementById('rearDistVal').textContent = rDist.toFixed(1) + ' 公尺';
+      document.getElementById('outDistF').textContent = fDist.toFixed(1) + 'm';
+      document.getElementById('outDistR').textContent = rDist.toFixed(1) + 'm';
+      const delayMs = (Math.max(0, fDist - rDist) / 343) * 1000;
+      const delayStr = delayMs > 0.1 ? `+${delayMs.toFixed(1)} ms` : '0.0 ms';
+      document.getElementById('outDelayMs').textContent = delayStr;
+      document.getElementById('sumDelayTxt').textContent = delayStr;
+    }
+    frontSlider.addEventListener('input', updateDelayCalc);
+    rearSlider.addEventListener('input', updateDelayCalc);
+    updateDelayCalc();
+
+    // Shared Microphone Setup (Raw Audio: AGC / NoiseSuppression OFF)
+    let audioCtx = null, micStream = null, analyser = null, timeData = null, floatFreqData = null;
+    let isRunning = false, loopActive = false, smoothDb = -70, refDb = null, refChannel = 'C', activeChannel = 'C', wasInGoodZone = false;
+    const chNames = { C: '中置 C', FL: '左前 FL', FR: '右前 FR', SL: '後左 SL', SR: '後右 SR', LFE: '重低音 .1' };
+
+    const advDrawer = document.getElementById('advDrawer');
+    const micBtn = document.getElementById('micBtn');
+    const dbValueEl = document.getElementById('dbValue');
+    const barFill = document.getElementById('barFill');
+    const refMarker = document.getElementById('refMarker');
+    const refLabel = document.getElementById('refLabel');
+    const noiseHint = document.getElementById('noiseHint');
+    const setRefBtn = document.getElementById('setRefBtn');
+    const adviceBox = document.getElementById('adviceBox');
+    const adviceMain = document.getElementById('adviceMain');
+
+    // Relative display dB (+110 maps typical uncalibrated phone MEMS raw -55~-65 dBFS living-room TV to ~45~55 dB)
+    const toDisplayDb = (dbfs) => Math.max(0, dbfs + 110);
+    const dbToPercent = (dbfs) => Math.min(100, Math.max(0, ((toDisplayDb(dbfs) - 25) / 75) * 100));
+
+    function requestWakeLock() {
+      if ('wakeLock' in navigator && navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request('screen').catch(() => {});
+      }
+    }
+
+    function isMicStreamLive() {
+      return !!(micStream && micStream.getAudioTracks && micStream.getAudioTracks().some(t => t.readyState === 'live'));
+    }
+
+    async function ensureMicStarted() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        const msg = !window.isSecureContext
+          ? '無法開啟麥克風！目前不是 https:// 安全網址（直接從檔案或 LINE 內建瀏覽器開啟會被系統封鎖）。請改用 Safari / Chrome 開啟 https:// 網址！'
+          : '此瀏覽器不支援麥克風收音，請改用 iPhone Safari 或 Android Chrome 開啟。';
+        alert(msg);
+        return false;
+      }
+
+      // Create/resume AudioContext synchronously inside user click gesture (critical for iOS Safari)
+      const AudioCtxCtor = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx || audioCtx.state === 'closed') {
+        audioCtx = new AudioCtxCtor();
+      }
+      if (audioCtx.state !== 'running') {
+        try { await audioCtx.resume(); } catch (_) {}
+      }
+
+      // Reuse live mic stream; automatically re-acquire if iOS Safari ended the track after app switch/lock
+      if (isRunning && isMicStreamLive() && analyser) {
+        requestWakeLock();
+        return true;
+      }
+
+      try {
+        if (micStream && micStream.getTracks) {
+          micStream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+        }
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+        });
+        if (audioCtx.state !== 'running') {
+          await audioCtx.resume();
+        }
+        const source = audioCtx.createMediaStreamSource(micStream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 4096; // ~85ms window @ 48kHz & ~11.7Hz bin resolution (cleanly excludes 50/60Hz hum)
+        analyser.smoothingTimeConstant = 0.72;
+        source.connect(analyser);
+        timeData = new Float32Array(analyser.fftSize);
+        floatFreqData = new Float32Array(analyser.frequencyBinCount);
+
+        requestWakeLock();
+
+        isRunning = true;
+        micBtn.textContent = '🟢 即時分貝計收音中';
+        micBtn.disabled = true;
+        setRefBtn.disabled = false;
+        if (!loopActive) {
+          loopActive = true;
+          loop();
+        }
+        return true;
+      } catch (err) {
+        isRunning = false;
+        micBtn.textContent = '🎙️ 開啟逐顆喇叭即時分貝計';
+        micBtn.disabled = false;
+        alert('無法開啟麥克風！請確認網址為 https://，並在瀏覽器跳出提示時點選「允許」麥克風權限。');
+        return false;
+      }
+    }
+    micBtn.addEventListener('click', ensureMicStarted);
+
+    // =========================================================================
+    // OCTAVE-NORMALIZED ACOUSTIC BAND POWER (TRUE 10*LOG10 LINEAR POWER SUM)
+    // Non-overlapping bins; eliminates linear-FFT HF bias & phone <80Hz/>8kHz roll-off
+    // =========================================================================
+    function getOctaveBandPowerDb(freqDbArr, binHz, fLow, fHigh) {
+      const iStart = Math.max(1, Math.ceil(fLow / binHz));
+      const iEnd = Math.min(freqDbArr.length - 1, Math.floor(fHigh / binHz));
+      if (iEnd < iStart) return -140;
+
+      let powerSum = 0;
+      for (let i = iStart; i <= iEnd; i++) {
+        const db = freqDbArr[i];
+        // Skip only -Infinity / digital zero so quiet Android raw mics never lose 4k-8kHz bins
+        if (isFinite(db) && db > -160) {
+          powerSum += Math.pow(10, db / 10);
+        }
+      }
+      const actualLow = Math.max(10, (iStart - 0.5) * binHz);
+      const actualHigh = (iEnd + 0.5) * binHz;
+      const octaves = Math.max(0.1, Math.log2(actualHigh / actualLow));
+      return 10 * Math.log10(Math.max(1e-16, powerSum / octaves));
+    }
+
+    // =========================================================================
+    // MAIN HERO: 1-MINUTE STREAMING MOVIE (NETFLIX / DISNEY+ / HBO) AUTO-TUNER
+    // =========================================================================
+    let isLazyScanning = false;
+    let lazyScanTimer = null;
+    let prevScore = null;
+
+    const lazyStartBtn = document.getElementById('lazyStartBtn');
+    const scanControls = document.getElementById('scanControls');
+    const earlyFinishBtn = document.getElementById('earlyFinishBtn');
+    const cancelScanBtn = document.getElementById('cancelScanBtn');
+    const lazyProgressWrap = document.getElementById('lazyProgressWrap');
+    const lazyProgressBar = document.getElementById('lazyProgressBar');
+    const lazyScoreNum = document.getElementById('lazyScoreNum');
+    const lazyScoreDelta = document.getElementById('lazyScoreDelta');
+    const lazyVerdict = document.getElementById('lazyVerdict');
+    const liveDbPill = document.getElementById('liveDbPill');
+    const lazyAdviceList = document.getElementById('lazyAdviceList');
+
+    let activeScanFrames = [];
+
+    function stopLazyScanUI(resetIdle = false) {
+      if (lazyScanTimer) {
+        clearInterval(lazyScanTimer);
+        lazyScanTimer = null;
+      }
+      isLazyScanning = false;
+      lazyStartBtn.disabled = false;
+      scanControls.style.display = 'none';
+      lazyProgressWrap.style.display = 'none';
+      liveDbPill.style.display = 'none';
+      if (resetIdle) {
+        lazyStartBtn.textContent = '🍿 開始聽影片 1 分鐘（自動幫你診斷）';
+        lazyScoreNum.style.color = 'var(--accent)';
+        lazyScoreNum.textContent = '--';
+        lazyVerdict.style.color = 'var(--muted)';
+        lazyVerdict.textContent = '已取消！準備好動作片片段後再按上方開始即可';
+      } else {
+        lazyStartBtn.textContent = '🔄 遙控器調好了！再測一次看有沒有破 80 分';
+      }
+    }
+
+    cancelScanBtn.addEventListener('click', () => stopLazyScanUI(true));
+
+    earlyFinishBtn.addEventListener('click', () => {
+      if (!isLazyScanning || activeScanFrames.length < 100) return;
+      const framesSnapshot = activeScanFrames.slice();
+      stopLazyScanUI(false);
+      evaluateLazyMovieScan(framesSnapshot);
+    });
+
+    lazyStartBtn.addEventListener('click', async () => {
+      if (isLazyScanning) return;
+      const ok = await ensureMicStarted();
+      if (!ok) return;
+
+      isLazyScanning = true;
+      activeScanFrames = [];
+      lazyStartBtn.disabled = true;
+      scanControls.style.display = 'grid';
+      earlyFinishBtn.disabled = true;
+      earlyFinishBtn.textContent = '⏳ 收滿 15 秒可提前算分';
+      lazyProgressWrap.style.display = 'block';
+      lazyProgressBar.style.width = '0%';
+      lazyScoreDelta.style.display = 'none';
+      lazyAdviceList.style.display = 'none';
+      lazyScoreNum.style.color = 'var(--accent)';
+      lazyScoreNum.textContent = '60s';
+      lazyVerdict.style.color = 'var(--text)';
+      lazyVerdict.textContent = '🎧 正在收音分析，請坐在沙發保持安靜...';
+      liveDbPill.style.display = 'inline-block';
+
+      const totalTicks = 600; // 60 seconds @ 100ms
+      let tick = 0;
+
+      lazyScanTimer = setInterval(() => {
+        tick++;
+        lazyProgressBar.style.width = Math.min(100, Math.round((tick / totalTicks) * 100)) + '%';
+        lazyScoreNum.textContent = Math.max(1, Math.ceil((totalTicks - tick) / 10)) + 's';
+
+        analyser.getFloatFrequencyData(floatFreqData);
+        analyser.getFloatTimeDomainData(timeData);
+        let sumSq = 0;
+        for (let i = 0; i < timeData.length; i++) sumSq += timeData[i] * timeData[i];
+        const rms = Math.sqrt(sumSq / timeData.length);
+        const fastDbfs = rms > 0.00001 ? 20 * Math.log10(rms) : -100;
+        const fastDispDb = toDisplayDb(fastDbfs);
+
+        // Skip first 500ms mic startup transient
+        if (tick === 5) {
+          smoothDb = Math.max(-85, fastDbfs);
+        }
+
+        const binHz = audioCtx.sampleRate / analyser.fftSize;
+        // Octave-normalized band energies (dB)
+        const bassDb = getOctaveBandPowerDb(floatFreqData, binHz, 80, 200);
+        const mudDb = getOctaveBandPowerDb(floatFreqData, binHz, 200, 360);
+        const vocalDb = getOctaveBandPowerDb(floatFreqData, binHz, 400, 2500);
+        const highDb = getOctaveBandPowerDb(floatFreqData, binHz, 2800, 8000);
+
+        if (tick > 5) {
+          activeScanFrames.push({
+            curDbfs: fastDbfs,
+            curDispDb: fastDispDb,
+            bassDb,
+            mudDb,
+            vocalDb,
+            highDb
+          });
+        }
+
+        // Real-time feedback pill calibrated for uncalibrated smartphone MEMS mics
+        if (fastDbfs < -72) {
+          liveDbPill.style.color = 'var(--warn)';
+          liveDbPill.textContent = `即時收音：${fastDispDb.toFixed(1)} dB（偏安靜，請播有聲片段）`;
+        } else {
+          liveDbPill.style.color = 'var(--good)';
+          liveDbPill.textContent = `即時收音：${fastDispDb.toFixed(1)} dB（收音正常）`;
+        }
+
+        if (tick >= 155) { // After 15s valid data, allow early completion
+          earlyFinishBtn.disabled = false;
+          earlyFinishBtn.textContent = '⚡ 片段結束，提前算分';
+        }
+
+        if (tick >= totalTicks) {
+          const framesSnapshot = activeScanFrames.slice();
+          stopLazyScanUI(false);
+          evaluateLazyMovieScan(framesSnapshot);
+        }
+      }, 100);
+    });
+
+    function evaluateLazyMovieScan(frames) {
+      if (!frames || frames.length < 40) {
+        lazyScoreNum.style.color = 'var(--warn)';
+        lazyScoreNum.textContent = '⚠️';
+        lazyVerdict.style.color = 'var(--warn)';
+        lazyVerdict.textContent = '收音時間太短，請至少收音 15 秒以上再算分！';
+        lazyAdviceList.style.display = 'none';
+        return;
+      }
+
+      // Phone-agnostic adaptive active-frame gating:
+      // Works across both sensitive iPhones and quieter raw-input Android MEMS mics.
+      const sortedAllDbfs = frames.map(f => f.curDbfs).sort((a, b) => b - a);
+      const clipPeakDbfs = sortedAllDbfs[Math.min(sortedAllDbfs.length - 1, Math.floor(sortedAllDbfs.length * 0.03))];
+      const activeFloorDbfs = Math.max(-74, clipPeakDbfs - 30);
+
+      const active = frames.filter(f => f.curDbfs >= activeFloorDbfs && f.vocalDb > -130);
+
+      if (clipPeakDbfs < -74 || active.length < 40) {
+        lazyScoreNum.style.color = 'var(--warn)';
+        lazyScoreNum.textContent = '⚠️';
+        lazyVerdict.style.color = 'var(--warn)';
+        lazyVerdict.textContent = '收到的電影聲音太小（或麥克風被遮住）！請開到平常看片音量、選動作場景再測一次';
+        lazyAdviceList.style.display = 'none';
+        return;
+      }
+
+      const avgActiveDb = active.reduce((s, f) => s + f.curDispDb, 0) / active.length;
+      const sortedPeaks = active.map(f => f.curDispDb).sort((a, b) => b - a);
+      const peakDb = sortedPeaks[Math.min(sortedPeaks.length - 1, Math.floor(sortedPeaks.length * 0.03))];
+      const minActiveDb = sortedPeaks[Math.floor(sortedPeaks.length * 0.90)];
+      const dynamicSpan = Math.max(0, peakDb - minActiveDb);
+      const dynamicCrest = Math.max(0, peakDb - avgActiveDb);
+
+      // Compute true power-mean across active frames for each octave-normalized band
+      function meanBandDb(arr, key) {
+        let pSum = 0;
+        for (const item of arr) pSum += Math.pow(10, item[key] / 10);
+        return 10 * Math.log10(Math.max(1e-16, pSum / arr.length));
+      }
+
+      const meanBassDb = meanBandDb(active, 'bassDb');
+      const meanMudDb = meanBandDb(active, 'mudDb');
+      const meanVocalDb = meanBandDb(active, 'vocalDb');
+      const meanHighDb = meanBandDb(active, 'highDb');
+
+      // Realistic movie + smartphone mic octave-normalized target ratios:
+      // Bass (80-200Hz) vs Vocal (400-2500Hz): balanced movies typically fall in [-4.5, +6.5] dB
+      // Mud (200-360Hz) vs Vocal (400-2500Hz): balanced movies typically <= +4.2 dB
+      // Highs (2800-8000Hz) vs Vocal (400-2500Hz): balanced movies typically fall in [-12.0, -1.0] dB
+      const bassVsVocalDb = meanBassDb - meanVocalDb;
+      const mudVsVocalDb = meanMudDb - meanVocalDb;
+      const highVsVocalDb = meanHighDb - meanVocalDb;
+
+      // Sustained room boom ratio (% of frames where 80-200Hz exceeds vocal by > +7.5 dB)
+      const boomPct = Math.round((active.filter(f => (f.bassDb - f.vocalDb) > 7.5).length / active.length) * 100);
+      // High-frequency spike ratio (% of frames where 2.8k-8kHz exceeds vocal by > 0.0 dB)
+      const spikePct = Math.round((active.filter(f => (f.highDb - f.vocalDb) > 0.0).length / active.length) * 100);
+      // Independent dialogue clarity (checks low-mid mud & severe masking without double-penalizing mild bass/high tilts)
+      const clearVocalFrames = active.filter(f =>
+        (f.mudDb - f.vocalDb) <= 4.5 && (f.bassDb - f.vocalDb) <= 10.0 && (f.highDb - f.vocalDb) <= 2.5
+      ).length;
+      const vocalClearPct = Math.round((clearVocalFrames / active.length) * 100);
+
+      let penalty = 0;
+      let issueCount = 0;
+
+      // 1. Highs & Rear Surround Diagnosis (Acoustically honest, step size proportional to dB excess)
+      const surrResEl = document.getElementById('lazySurrRes');
+      const surrDetEl = document.getElementById('lazySurrDetail');
+      if (highVsVocalDb > -1.0 || spikePct > 35) {
+        issueCount++;
+        const dbExcess = Math.max(0, highVsVocalDb - (-2.0));
+        const spikeExcess = spikePct > 35 ? (spikePct - 35) * 0.05 : 0;
+        const steps = Math.min(6, Math.max(1, Math.round(Math.max(dbExcess, spikeExcess))));
+        penalty += Math.min(25, 9 + dbExcess * 4.5 + spikeExcess * 2.5);
+        surrResEl.style.color = 'var(--bad)';
+        surrResEl.textContent = `🔉 高音偏刺耳！後環繞 (或高音) 調小 ${steps} 格`;
+        surrDetEl.innerHTML = `<div class="flow-row">
+          <span class="flow-chip">🎛️ 5.1 音響：後左/後右減 ${steps} 格</span>
+          <span class="flow-arr">／</span>
+          <span class="flow-chip warn">聲霸：Treble 高音減 ${steps} 格</span>
+          <span class="flow-arr">➔</span>
+          <span class="flow-chip good">🔄 後喇叭轉向後牆</span>
+        </div><p>高頻突波佔比達 <strong>${spikePct}%</strong>（相對人聲 <code>${highVsVocalDb >= 0 ? '+' : ''}${highVsVocalDb.toFixed(1)} dB</code>）。當後左/後右喇叭貼沙發太近時最容易這樣刺耳；調小音量並別正對耳朵直吹，聽感會舒服非常多！</p>`;
+      } else if (highVsVocalDb < -12.0) {
+        issueCount++;
+        const deficit = -12.0 - highVsVocalDb;
+        const steps = Math.min(4, Math.max(1, Math.round(deficit * 0.6)));
+        penalty += Math.min(14, 4 + deficit * 2.0);
+        surrResEl.style.color = 'var(--warn)';
+        surrResEl.textContent = `🔊 環繞細節偏悶，後環繞 (或高音) 可加 ${steps} 格`;
+        surrDetEl.innerHTML = `<div class="flow-row">
+          <span class="flow-chip">🎛️ 後左/後右加 ${steps} 格</span>
+          <span class="flow-arr">／</span>
+          <span class="flow-chip good">檢查電視「PCM 改直通」</span>
+        </div><p>高頻空氣感與環繞細節偏弱（相對人聲 <code>${highVsVocalDb.toFixed(1)} dB</code>）。若你覺得後面幾乎沒聲音，請務必點開下方「完整使用教學」檢查電視是否設在 PCM！</p>`;
+      } else {
+        surrResEl.style.color = 'var(--good)';
+        surrResEl.textContent = '✅ 環繞與高音清晰不刺耳（不用動）';
+        surrDetEl.innerHTML = `<div class="flow-row"><span class="flow-chip good">🟢 高頻細節自然、突波控制得很好（${spikePct}%）！</span></div>`;
+      }
+
+      // 2. Subwoofer / Upper-Bass Room Boom (80-200Hz where phone mics are reliable)
+      const bassResEl = document.getElementById('lazyBassRes');
+      const bassDetEl = document.getElementById('lazyBassDetail');
+      if (bassVsVocalDb > 6.5 || boomPct > 42) {
+        issueCount++;
+        const dbExcess = Math.max(0, bassVsVocalDb - 4.5);
+        const boomExcess = boomPct > 42 ? (boomPct - 42) * 0.05 : 0;
+        const steps = Math.min(5, Math.max(1, Math.round(Math.max(dbExcess, boomExcess))));
+        penalty += Math.min(25, 9 + dbExcess * 4.2 + boomExcess * 2.2);
+        bassResEl.style.color = 'var(--bad)';
+        bassResEl.textContent = `🔉 嗡嗡轟頭！重低音 (Bass/SW) 調小 ${steps} 格`;
+        bassDetEl.innerHTML = `<div class="flow-row">
+          <span class="flow-chip">🎛️ 遙控器 SW / Bass</span>
+          <span class="flow-arr">➔</span>
+          <span class="flow-chip warn">按 [－] 調小 ${steps} 格</span>
+          <span class="flow-arr">➔</span>
+          <span class="flow-chip good">📦 音箱離牆角 15cm</span>
+        </div><p>低頻持續轟鳴佔了 <strong>${boomPct}%</strong> 時間（相對人聲 <code>+${bassVsVocalDb.toFixed(1)} dB</code>），屬於客廳駐波過重，調小 ${steps} 格聲音會立刻乾淨不暈耳！</p>`;
+      } else if (bassVsVocalDb < -4.5 && boomPct < 4) {
+        issueCount++;
+        const deficit = -4.5 - bassVsVocalDb;
+        const steps = Math.min(4, Math.max(1, Math.round(deficit * 0.6)));
+        penalty += Math.min(12, 3 + deficit * 1.8);
+        bassResEl.style.color = 'var(--warn)';
+        bassResEl.textContent = `🔊 低音偏單薄，重低音 (Bass/SW) 可加 ${steps} 格`;
+        bassDetEl.innerHTML = `<div class="flow-row">
+          <span class="flow-chip">🎛️ 遙控器 SW / Bass</span>
+          <span class="flow-arr">➔</span>
+          <span class="flow-chip good">按 [＋] 調大 ${steps} 格</span>
+        </div><p>動作場面的低頻厚度偏少（相對人聲 <code>${bassVsVocalDb.toFixed(1)} dB</code>；註：若剛才片段本身沒什麼爆炸配樂也屬正常），可視聽感微加 ${steps} 格。</p>`;
+      } else {
+        bassResEl.style.color = 'var(--good)';
+        bassResEl.textContent = '✅ 低音飽滿有彈性、不轟頭（不用動）';
+        bassDetEl.innerHTML = `<div class="flow-row"><span class="flow-chip good">🟢 低頻比例健康（${bassVsVocalDb >= 0 ? '+' : ''}${bassVsVocalDb.toFixed(1)} dB，爆發佔比 ${boomPct}%）！</span></div>`;
+      }
+
+      // 3. Dialogue Clarity (Center / Clear Voice)
+      const vocalResEl = document.getElementById('lazyVocalRes');
+      const vocalDetEl = document.getElementById('lazyVocalDetail');
+      if (vocalClearPct < 55 || mudVsVocalDb > 4.2) {
+        issueCount++;
+        const severe = (vocalClearPct < 35 || mudVsVocalDb > 5.8);
+        const boost = severe ? 2 : 1;
+        penalty += severe ? 19 : 11;
+        vocalResEl.style.color = severe ? 'var(--bad)' : 'var(--warn)';
+        vocalResEl.textContent = `🔊 講話易被蓋過！把【中置 Center】調大 +${boost} 格`;
+        vocalDetEl.innerHTML = `<div class="flow-row">
+          <span class="flow-chip">🎛️ 遙控器找 Center / 中置</span>
+          <span class="flow-arr">➔</span>
+          <span class="flow-chip good">按 [＋] 調大 ${boost} 格</span>
+          <span class="flow-arr">／</span>
+          <span class="flow-chip">開啟「對白增強」</span>
+        </div><p>看 Disney+ / HBO 大片時對白穿透率僅 <strong>${vocalClearPct}%</strong>（中低頻偏糊 <code>${mudVsVocalDb >= 0 ? '+' : ''}${mudVsVocalDb.toFixed(1)} dB</code>），把中間負責講話的「中置喇叭」加 ${boost} 格，對白馬上浮出來！</p>`;
+      } else {
+        vocalResEl.style.color = 'var(--good)';
+        vocalResEl.textContent = `✅ 對白清晰好聽（穿透率 ${vocalClearPct}%）`;
+        vocalDetEl.innerHTML = `<div class="flow-row"><span class="flow-chip good">🟢 人物講話清楚立體，不用調整！</span></div>`;
+      }
+
+      // 4. Dynamic Gap (Explosion vs Dialogue)
+      const dynResEl = document.getElementById('lazyDynRes');
+      const dynDetEl = document.getElementById('lazyDynDetail');
+      if (dynamicCrest > 14.5 || dynamicSpan > 26) {
+        issueCount++;
+        penalty += 8;
+        dynResEl.style.color = 'var(--warn)';
+        dynResEl.textContent = `⚠️ 爆炸比講話大很多 (差 ${dynamicSpan.toFixed(1)} dB)，建議開【夜間模式】`;
+        dynDetEl.innerHTML = `<div class="flow-row">
+          <span class="flow-chip">🌙 音響或電視設定</span>
+          <span class="flow-arr">➔</span>
+          <span class="flow-chip good">開啟「夜間模式 / DRC / 減少高音量」</span>
+        </div><p>爆破峰值（<code>${peakDb.toFixed(1)} dB</code>）與平時講話（<code>${minActiveDb.toFixed(1)} dB</code>）落差過大，開啟夜間模式就不用整晚一直拿遙控器按總音量鍵！</p>`;
+      } else {
+        dynResEl.style.color = 'var(--good)';
+        dynResEl.textContent = `✅ 音量起伏自然不嚇人 (落差 ${dynamicSpan.toFixed(1)} dB)`;
+        dynDetEl.innerHTML = `<div class="flow-row"><span class="flow-chip good">🟢 劇院爆發力適中，不用調整！</span></div>`;
+      }
+
+      const finalScore = Math.round(Math.max(48, Math.min(98, 97 - penalty)));
+      lazyScoreNum.textContent = finalScore + ' 分';
+
+      // Show Before vs After improvement badge!
+      if (prevScore !== null) {
+        const diff = finalScore - prevScore;
+        lazyScoreDelta.style.display = 'inline-block';
+        if (diff > 0) {
+          lazyScoreDelta.style.background = 'rgba(34, 197, 94, 0.16)';
+          lazyScoreDelta.style.color = 'var(--good)';
+          lazyScoreDelta.textContent = `上次 ${prevScore} 分 ➔ 本次進步 +${diff} 分！🎉`;
+        } else if (diff < 0) {
+          lazyScoreDelta.style.background = 'rgba(245, 158, 11, 0.16)';
+          lazyScoreDelta.style.color = 'var(--warn)';
+          lazyScoreDelta.textContent = `上次 ${prevScore} 分 ➔ 本次 ${diff} 分（可試著調回上一格或選更激烈片段）`;
+        } else {
+          lazyScoreDelta.style.background = 'rgba(56, 189, 248, 0.14)';
+          lazyScoreDelta.style.color = 'var(--accent)';
+          lazyScoreDelta.textContent = `與上次相同（${prevScore} 分）`;
+        }
+      }
+      prevScore = finalScore;
+
+      if (finalScore >= 80 && issueCount === 0) {
+        lazyScoreNum.style.color = 'var(--good)';
+        lazyVerdict.style.color = 'var(--good)';
+        lazyVerdict.textContent = '🎉 滿 80 分過關！四項全綠燈，現在看 Netflix / Disney+ / HBO 已經超棒，不用再調囉！';
+        if (navigator.vibrate) navigator.vibrate([50, 50, 80]);
+      } else if (finalScore >= 80) {
+        lazyScoreNum.style.color = 'var(--good)';
+        lazyVerdict.style.color = 'var(--good)';
+        lazyVerdict.textContent = '🎉 滿 80 分過關！整體已很好聽（下方黃色小建議想追求更完美再微調即可）';
+        if (navigator.vibrate) navigator.vibrate([50, 50, 80]);
+      } else {
+        lazyScoreNum.style.color = 'var(--warn)';
+        lazyVerdict.style.color = 'var(--warn)';
+        lazyVerdict.textContent = '🔧 還差一點點！照下面清單用遙控器按幾下，再測一次過 80 分就搞定！';
+      }
+
+      document.getElementById('lazyMathDetail').innerHTML = `<ul>
+        <li>有效動態取樣：<code>${(active.length / 10).toFixed(1)} 秒</code>（共 ${frames.length} 筆等倍頻程頻譜分析，取樣率 ${audioCtx ? audioCtx.sampleRate : 48000}Hz）</li>
+        <li>相對平均音壓 <code>${avgActiveDb.toFixed(1)} dB</code> ／ 爆破峰值 <code>${peakDb.toFixed(1)} dB</code>（動態跨度 <code>${dynamicSpan.toFixed(1)} dB</code>）</li>
+        <li>人聲穿透率：<code>${vocalClearPct}%</code>（中低頻混濁比 <code>${mudVsVocalDb >= 0 ? '+' : ''}${mudVsVocalDb.toFixed(1)} dB</code>）</li>
+        <li>低音 (80~200Hz) vs 人聲：<code>${bassVsVocalDb >= 0 ? '+' : ''}${bassVsVocalDb.toFixed(1)} dB</code>（持續轟鳴率 <code>${boomPct}%</code>）</li>
+        <li>高音 (2.8k~8kHz) vs 人聲：<code>${highVsVocalDb >= 0 ? '+' : ''}${highVsVocalDb.toFixed(1)} dB</code>（刺耳突波率 <code>${spikePct}%</code>）</li>
+      </ul>`;
+
+      lazyAdviceList.style.display = 'block';
+    }
+
+    // =========================================================================
+    // OPTIONAL ADVANCED DRAWER: PER-SPEAKER LIVE METER & 5.1 WAV GENERATOR
+    // =========================================================================
+    document.querySelectorAll('.ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeChannel = btn.dataset.ch;
+        wasInGoodZone = false;
+        updateAdvice();
+      });
+    });
+
+    setRefBtn.addEventListener('click', () => {
+      if (activeChannel === 'LFE') {
+        alert('重低音 (.1) 受手機低頻限制不適合當基準，請選「中置 C」或「左前 FL」按鎖定基準！');
+        return;
+      }
+      if (smoothDb < -72) {
+        if (!confirm('目前偵測音量很小（可能還沒播放測試音），確定要鎖定為基準嗎？')) return;
+      }
+      // Clear previous reference badge if user switched refChannel
+      if (refDb !== null && refChannel !== activeChannel) {
+        const oldCard = document.querySelector(`[data-ch="${refChannel}"]`);
+        const oldVal = document.getElementById(`val-${refChannel}`);
+        if (oldCard) oldCard.classList.remove('done');
+        if (oldVal) { oldVal.style.color = 'var(--accent)'; oldVal.textContent = '待測'; }
+      }
+
+      refDb = smoothDb;
+      refChannel = activeChannel;
+      const disp = toDisplayDb(refDb).toFixed(1);
+      refMarker.style.display = 'block';
+      refMarker.style.left = dbToPercent(refDb) + '%';
+      refLabel.textContent = `基準 (${chNames[refChannel]}): ${disp} dB`;
+
+      const refCard = document.querySelector(`[data-ch="${refChannel}"]`);
+      refCard.classList.add('done');
+      const valEl = document.getElementById(`val-${refChannel}`);
+      valEl.style.color = 'var(--good)';
+      valEl.textContent = `基準 (${disp})`;
+      updateAdvice();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      refDb = null; refChannel = 'C'; wasInGoodZone = false;
+      refMarker.style.display = 'none';
+      refLabel.textContent = '尚未鎖定基準';
+      adviceBox.className = 'advice-box';
+      ['C', 'FL', 'FR', 'SL', 'SR'].forEach(ch => {
+        document.querySelector(`[data-ch="${ch}"]`).classList.remove('done');
+        const valEl = document.getElementById(`val-${ch}`);
+        valEl.style.color = 'var(--accent)';
+        valEl.textContent = ch === 'C' ? '可當基準' : '待測';
+      });
+      updateAdvice();
+    });
+
+    function loop() {
+      if (!isRunning) { loopActive = false; return; }
+      // Only run 60fps per-speaker meter math & DOM updates when advanced drawer is open
+      if (advDrawer && advDrawer.open && analyser && timeData) {
+        analyser.getFloatTimeDomainData(timeData);
+        let sum = 0;
+        for (let i = 0; i < timeData.length; i++) sum += timeData[i] * timeData[i];
+        const rms = Math.sqrt(sum / timeData.length);
+        const instantDb = rms > 0.00001 ? 20 * Math.log10(rms) : -100;
+        smoothDb = smoothDb * 0.88 + instantDb * 0.12;
+
+        const dispDb = toDisplayDb(smoothDb);
+        dbValueEl.textContent = dispDb.toFixed(1);
+        barFill.style.width = dbToPercent(smoothDb) + '%';
+        noiseHint.textContent = (refDb === null && smoothDb > -52) ? '⚠️ 環境偏吵' : '安靜';
+
+        updateAdvice();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function updateAdvice() {
+      if (!isRunning) return;
+      if (activeChannel === 'LFE') {
+        adviceBox.className = 'advice-box';
+        adviceMain.className = 'advice-main info';
+        adviceMain.textContent = '重低音直接用上方 1 分鐘看片模式檢測最準！';
+        return;
+      }
+      if (refDb === null) {
+        adviceBox.className = 'advice-box';
+        adviceMain.className = 'advice-main info';
+        adviceMain.textContent = `正在聽【${chNames[activeChannel]}】，播基準音時按「📌 鎖定基準」`;
+        return;
+      }
+      if (activeChannel === refChannel) {
+        adviceBox.className = 'advice-box box-good';
+        adviceMain.className = 'advice-main good';
+        adviceMain.textContent = `📌 【${chNames[refChannel]}】已鎖定為 0 dB 基準！請點其他喇叭開始調整`;
+        return;
+      }
+
+      const diff = smoothDb - refDb;
+      const absDiff = Math.abs(diff);
+      const steps = Math.max(1, Math.round(absDiff));
+      const name = chNames[activeChannel];
+      const activeCard = document.querySelector(`[data-ch="${activeChannel}"]`);
+      const activeValEl = document.getElementById(`val-${activeChannel}`);
+
+      if (absDiff <= 1.0) {
+        adviceBox.className = 'advice-box box-good';
+        adviceMain.className = 'advice-main good';
+        adviceMain.textContent = `✅ 【${name}】正確！停手完成`;
+        if (!wasInGoodZone) { wasInGoodZone = true; if (navigator.vibrate) navigator.vibrate(60); }
+        activeCard.classList.add('done');
+        activeValEl.style.color = 'var(--good)';
+        activeValEl.textContent = '✅ 正確';
+      } else if (diff > 1.0) {
+        wasInGoodZone = false;
+        adviceBox.className = 'advice-box box-loud';
+        adviceMain.className = 'advice-main loud';
+        adviceMain.textContent = `🔉 【${name}】調小約 ${steps} 格 (-${absDiff.toFixed(1)} dB)`;
+        activeCard.classList.remove('done');
+        activeValEl.style.color = 'var(--bad)';
+        activeValEl.textContent = `🔉 減 ${steps} 格`;
+      } else {
+        wasInGoodZone = false;
+        adviceBox.className = 'advice-box box-quiet';
+        adviceMain.className = 'advice-main quiet';
+        adviceMain.textContent = `🔊 【${name}】調大約 ${steps} 格 (+${absDiff.toFixed(1)} dB)`;
+        activeCard.classList.remove('done');
+        activeValEl.style.color = 'var(--warn)';
+        activeValEl.textContent = `🔊 加 ${steps} 格`;
+      }
+    }
+
+    // Native 5.1 Pink Noise WAV Generator (Inside Optional Drawer)
+    function build51PinkNoiseWav(schedule, sampleRate = 48000) {
+      let totalFrames = 0;
+      for (const seg of schedule) totalFrames += Math.floor(seg.durationSec * sampleRate);
+      const dataSize = totalFrames * 12;
+      const buffer = new ArrayBuffer(68 + dataSize), view = new DataView(buffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+      writeStr(0, 'RIFF'); view.setUint32(4, 60 + dataSize, true); writeStr(8, 'WAVE');
+      writeStr(12, 'fmt '); view.setUint32(16, 40, true); view.setUint16(20, 0xFFFE, true);
+      view.setUint16(22, 6, true); view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 12, true); view.setUint16(32, 12, true); view.setUint16(34, 16, true);
+      view.setUint16(36, 22, true); view.setUint16(38, 16, true); view.setUint32(40, 0x0000003F, true);
+      const guid = [0x01,0x00,0x00,0x00,0x00,0x00,0x10,0x00,0x80,0x00,0x00,0xAA,0x00,0x38,0x9B,0x71];
+      for (let i = 0; i < 16; i++) view.setUint8(44 + i, guid[i]);
+      writeStr(60, 'data'); view.setUint32(64, dataSize, true);
+
+      let offset = 68, b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, lfeLp = 0;
+      const lfeAlpha = (2 * Math.PI * 100) / (sampleRate + 2 * Math.PI * 100);
+      for (const seg of schedule) {
+        const segFrames = Math.floor(seg.durationSec * sampleRate);
+        const fadeFrames = Math.min(Math.floor(0.05 * sampleRate), Math.floor(segFrames / 4));
+        const activeFrames = segFrames - (seg.withGap ? Math.floor(0.4 * sampleRate) : 0);
+        for (let f = 0; f < segFrames; f++) {
+          let val = 0;
+          if (f < activeFrames) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759; b2 = 0.96900*b2 + w*0.1538520;
+            b3 = 0.86650*b3 + w*0.3104856; b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+            const pink = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.068; b6 = w*0.115926;
+            if (seg.chIndex === 3) { lfeLp += lfeAlpha * (pink - lfeLp); val = lfeLp * 2.3; } else val = pink;
+            if (f < fadeFrames) val *= (f / fadeFrames);
+            else if (f > activeFrames - fadeFrames) val *= ((activeFrames - f) / fadeFrames);
+          }
+          const pcm = Math.max(-32768, Math.min(32767, Math.round(val * 32767)));
+          for (let c = 0; c < 6; c++) { view.setInt16(offset, c === seg.chIndex ? pcm : 0, true); offset += 2; }
+        }
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    function triggerDownload(blob, filename, msg) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      const el = document.getElementById('genStatus');
+      el.style.display = 'block'; el.textContent = msg;
+    }
+
+    document.getElementById('dlAll51Btn').addEventListener('click', () => {
+      const blob = build51PinkNoiseWav([
+        { chIndex: 2, durationSec: 6, withGap: true }, { chIndex: 0, durationSec: 6, withGap: true },
+        { chIndex: 1, durationSec: 6, withGap: true }, { chIndex: 5, durationSec: 6, withGap: true },
+        { chIndex: 4, durationSec: 6, withGap: true }, { chIndex: 3, durationSec: 6, withGap: false }
+      ]);
+      triggerDownload(blob, '5.1_全聲道輪播_36秒.wav', '✅ 已下載！播音順序（每顆6秒）：中置C ➔ 左前FL ➔ 右前FR ➔ 後右SR ➔ 後左SL ➔ 重低音');
+    });
+
+    document.getElementById('dlSingle51Btn').addEventListener('click', () => {
+      const chIdx = parseInt(document.getElementById('singleChSelect').value, 10);
+      const labels = ['左前FL', '右前FR', '中置C', '重低音LFE', '後左SL', '後右SR'];
+      const blob = build51PinkNoiseWav([{ chIndex: chIdx, durationSec: 15, withGap: false }]);
+      triggerDownload(blob, `5.1_單聲道_${labels[chIdx]}_15秒.wav`, `✅ 已下載【${labels[chIdx]}】15 秒單軌測試檔！`);
+    });
+  </script></body></html>
